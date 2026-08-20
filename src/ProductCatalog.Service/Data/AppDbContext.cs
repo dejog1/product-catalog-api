@@ -24,6 +24,14 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Product>()
             .HasIndex(p => p.CategoryId);
 
+        // SQLite has no native decimal type and EF Core's SQLite provider refuses
+        // to translate ORDER BY over decimal columns (it would sort as text and
+        // give wrong results). Storing Price as double keeps sorting/filtering
+        // correct in SQL; precision is more than sufficient for catalog prices.
+        modelBuilder.Entity<Product>()
+            .Property(p => p.Price)
+            .HasConversion<double>();
+
         SeedData.Apply(modelBuilder);
     }
 }

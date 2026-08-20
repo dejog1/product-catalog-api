@@ -11,7 +11,7 @@ using ProductCatalog.Service.Data;
 namespace ProductCatalog.Service.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260820201034_InitialCreate")]
+    [Migration("20260820202827_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -40,8 +40,8 @@ namespace ProductCatalog.Service.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<double>("Price")
+                        .HasColumnType("REAL");
 
                     b.Property<int>("StockQuantity")
                         .HasColumnType("INTEGER");
@@ -60,7 +60,7 @@ namespace ProductCatalog.Service.Data.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
                             Name = "iPhone 15",
-                            Price = 999.00m,
+                            Price = 999.0,
                             StockQuantity = 25
                         },
                         new
@@ -70,7 +70,7 @@ namespace ProductCatalog.Service.Data.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
                             Name = "Samsung TV 55\"",
-                            Price = 749.99m,
+                            Price = 749.99000000000001,
                             StockQuantity = 10
                         },
                         new
@@ -80,7 +80,7 @@ namespace ProductCatalog.Service.Data.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = false,
                             Name = "Dell XPS 13 Laptop",
-                            Price = 1299.00m,
+                            Price = 1299.0,
                             StockQuantity = 0
                         },
                         new
@@ -90,7 +90,7 @@ namespace ProductCatalog.Service.Data.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
                             Name = "Nike Shoes",
-                            Price = 89.99m,
+                            Price = 89.989999999999995,
                             StockQuantity = 50
                         },
                         new
@@ -100,7 +100,7 @@ namespace ProductCatalog.Service.Data.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
                             Name = "Levi's 501 Jeans",
-                            Price = 59.50m,
+                            Price = 59.5,
                             StockQuantity = 30
                         },
                         new
@@ -110,7 +110,7 @@ namespace ProductCatalog.Service.Data.Migrations
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
                             Name = "Garden Hose 20m",
-                            Price = 34.90m,
+                            Price = 34.899999999999999,
                             StockQuantity = 15
                         });
                 });

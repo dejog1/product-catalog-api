@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ProductCatalog.Service.Entities;
 
@@ -15,7 +14,8 @@ public class Product
     [MaxLength(200)]
     public string Name { get; set; } = string.Empty;
 
-    [Column(TypeName = "decimal(18,2)")]
+    // Storage type for this column is configured in AppDbContext.OnModelCreating
+    // (SQLite can't ORDER BY a decimal column, so it's persisted as double there).
     public decimal Price { get; set; }
 
     public int StockQuantity { get; set; }

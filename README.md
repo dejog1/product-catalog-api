@@ -4,10 +4,6 @@ A backend Web API for managing products and categories, built as a take-home
 assignment to demonstrate: C#, OOP, common design patterns, EF Core (Code
 First + migrations), and ASP.NET Core Web API.
 
-If you're reading this to learn *how* it was built and *why* it looks the
-way it does, see [`docs/LEARNING_NOTES.md`](docs/LEARNING_NOTES.md) — this
-README is the "what" and "how to run it"; that file is the "why".
-
 ## Tech stack
 
 | Concern              | Choice                                   |
@@ -36,10 +32,8 @@ ProductCatalog.sln
 │       ├── Controllers/              # CategoriesController, ProductsController
 │       ├── Middleware/               # ExceptionHandlingMiddleware
 │       └── Program.cs                # DI container wiring, pipeline, Swagger
-├── tests/
-│   └── ProductCatalog.Service.Tests/ # xUnit tests for the service layer
-└── docs/
-    └── LEARNING_NOTES.md             # deep-dive explanations of the concepts used
+└── tests/
+    └── ProductCatalog.Service.Tests/ # xUnit tests for the service layer
 ```
 
 ## Running it

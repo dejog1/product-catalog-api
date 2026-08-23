@@ -52,6 +52,10 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+
+    // The API has no landing page at "/", so opening bare http://localhost:<port>
+    // would otherwise 404 and look like the app isn't running. Send it to Swagger instead.
+    app.MapGet("/", () => Results.Redirect("/swagger"));
 }
 
 app.UseHttpsRedirection();
